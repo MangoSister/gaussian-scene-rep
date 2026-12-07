@@ -1,0 +1,56 @@
+# Smoke test that needs no downloads, rendered on the GPU (Vulkan).
+#   gsr.exe -c configs/builtin/render_gpu.toml
+# The GPU renderer supports fewer features than render_cpu; see README.md.
+
+[gaussian_scene]
+
+# 1000 random Gaussians with random materials inside the box [bound_min, bound_max].
+[[gaussian_scene.builtin.models]]
+builtin = "random"
+n_gaussians = 1000
+bound_min = [-0.8, -0.8, -0.8]
+bound_max = [0.8, 0.8, 0.8]
+global_intensity_scale = 0.1
+rng_seed = 0
+
+# A ground disk: one wide, flat Gaussian whose surface normal points up.
+[[gaussian_scene.builtin.models]]
+builtin = "ellipsoid"
+position = [0.0, 0.0, -1.0]
+rotation = [1.0, 0.0, 0.0, 0.0] # quaternion (w, x, y, z)
+scale = [3.0, 3.0, 0.01]
+magnitude = 100000.0            # intensity scale: large values make it opaque
+sigma = 0.0                     # 0: a surface with the normal below (delta NDF)
+normal = [0.0, 0.0, 1.0]
+basecolor = [0.5, 0.5, 0.5]
+roughness = 1.0
+metallic = 0.0
+ior = 1.5
+specular_r0_mul = 1.0
+emissive = [0.0, 0.0, 0.0]
+
+[[task]]
+type = "render_gpu"
+scene = "gaussian_scene.builtin"
+render_width = 512
+render_height = 512
+bounces = 4
+spp = 64
+spp_prog_interval = 64
+bounce_offset = 0.01
+denoise = false # render_gpu denoises by default
+
+camera.type = "perspective"
+camera.pos = [4.0, -5.0, 2.5]
+camera.target = [0.0, 0.0, -0.3]
+camera.up = [0.0, 0.0, 1.0]
+camera.vfov = 30
+camera.aspect = 1.0
+
+# Background color seen by camera rays that miss the scene.
+backdrop = [0.8, 0.8, 0.8]
+
+[[task.light]]
+type = "directional"
+L = [3.0, 3.0, 3.0]
+dir = [1.0, -0.5, 1.5] # toward the light

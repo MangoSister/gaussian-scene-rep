@@ -1,0 +1,166 @@
+# The teaser scene (day version) along one of its two camera animations (anim1 or anim2): one image per animation frame.
+# These settings render the first 10 of the 120 frames in a few minutes; the paper's video used 1920 x 1080 and
+# spp = 128 for all frames, which takes more than a day on the CPU.
+# Needs: python scripts/download_scenes.py teaser
+#   gsr.exe -c configs/teaser/render_cpu_animation_day.toml
+
+[gaussian_scene]
+
+# Each entry places one model with a transform (translation, rotation as Euler angles in degrees or a (w, x, y, z)
+# quaternion, scale). The same file can be placed several times.
+# This is the day version: the light sabers and the sign are off, there are no candle flames, and the room is
+# lit by a sky HDRI and one large emissive Gaussian (side_light.ply). render_cpu_animation.toml is the night version.
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Floor_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, -1.1537, -0.092227]
+transform.rotation.euler = [90, 0, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.3451, -0.013986]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [0.00606, 1.3472, -0.02]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [2.49287, -1.13118, -0.013986]
+transform.rotation.euler = [0, 0, -90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [2.49505, -1.13146, -0.02]
+transform.rotation.euler = [0, 0, -90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [-2.48834, -1.13757, -0.013986]
+transform.rotation.euler = [0, 0, 90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [-2.49068, -1.13146, -0.02]
+transform.rotation.euler = [0, 0, 90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Desk_converted_smooth_noSGXXfit_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.09982, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/xyzdragon_converted.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.09905, 0.96042]
+transform.scale = [0.2, 0.2, 0.2]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/candle_set_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.517121, 1.23669, 0.883237]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/plant_c_iter50.ply"
+alpha_type = "scale"
+transform.translation = [-0.556154, 1.04844, 0.882051]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/bouquet_iter50.ply"
+alpha_type = "scale"
+transform.translation = [-0.384411, 1.04352, 0.276125]
+transform.scale = [0.7, 0.7, 0.7]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wicker_pouf_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.22327, 0.530656, 0.0]
+transform.rotation.euler = [0, 0, -55.5]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/blanket_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.22327, 0.530656, 0.005]
+transform.rotation.euler = [0, 0, -55.5]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/vase_d_iter50.ply"
+alpha_type = "scale"
+transform.translation = [1.04727, 0.920116, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/mirror_frame_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.014433, 1.33398, 1.27753]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/mirror.ply"
+alpha_type = "raw"
+transform.translation = [0.014433, 1.33398, 1.27753]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/light_saber_red_off.ply"
+alpha_type = "raw"
+transform.translation = [-0.839322, 1.05523, 0.388541]
+transform.rotation.quat = [0.892501, -0.122947, 0.206851, 0.381495]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/light_saber_blue_off.ply"
+alpha_type = "raw"
+transform.translation = [-0.910302, 1.05523, 0.410242]
+transform.rotation.quat = [0.972978, 0.0, 0.230899, 0.0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/neon_sign_off.ply"
+alpha_type = "raw"
+transform.translation = [-1.05, 1.25, 1.0]
+transform.scale = [0.2, 0.2, 0.2]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/side_light.ply"
+alpha_type = "raw"
+transform.translation = [-1.8948, -0.643818, 2.10098]
+transform.rotation.euler = [0, 0, 114.8]
+transform.scale = [0.5, 0.5, 0.5]
+
+# Camera animations baked into a glTF file. The file is Y-up; GSR scenes are Z-up.
+[camera_animation]
+    [camera_animation.anim1]
+    path = "scene/teaser/AM266_020_Cycles_mod_stage_camera_animation_yup.glb"
+    camera_name = "animation_camera1_baked"
+    convert_y_up_to_z_up = true
+    [camera_animation.anim2]
+    path = "scene/teaser/AM266_020_Cycles_mod_stage_camera_animation_yup.glb"
+    camera_name = "animation_camera2_baked"
+    convert_y_up_to_z_up = true
+
+[[task]]
+type = "render_cpu"
+scene = "gaussian_scene.teaser"
+render_width = 960
+render_height = 540
+bounces = 8
+spp = 16
+spp_prog_interval = 16
+bounce_offset = 0.01
+clamp_indirect = 5.0
+denoise = true
+camera_animation = "camera_animation.anim2"
+# Render a range of frames: start at camera_animation_offset, render camera_animation_count frames (0: to the end).
+camera_animation_offset = 0
+camera_animation_count = 10
+
+# Daylight from a sky HDRI (Poly Haven, CC0).
+sky.map = "scene/teaser/hdri/aristea_wreck_puresky_1k.hdr"
+sky.transform_y_up = false
+sky.to_world.rotation.euler = [0, 0, 180]
+sky.strength = 1.0

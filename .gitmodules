@@ -1,0 +1,21 @@
+[submodule "src/ks/deps/cxxopts"]
+	path = src/ks/deps/cxxopts
+	url = https://github.com/jarro2783/cxxopts.git
+[submodule "src/ks/deps/imgui"]
+	path = src/ks/deps/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "src/ks/deps/spdlog"]
+	path = src/ks/deps/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "src/ks/deps/stb"]
+	path = src/ks/deps/stb
+	url = https://github.com/nothings/stb.git
+[submodule "src/ks/deps/tinyexr"]
+	path = src/ks/deps/tinyexr
+	url = https://github.com/syoyo/tinyexr.git
+[submodule "src/ks/deps/tinygltf"]
+	path = src/ks/deps/tinygltf
+	url = https://github.com/syoyo/tinygltf.git
+[submodule "src/ks/deps/tomlplusplus"]
+	path = src/ks/deps/tomlplusplus
+	url = https://github.com/marzer/tomlplusplus.git

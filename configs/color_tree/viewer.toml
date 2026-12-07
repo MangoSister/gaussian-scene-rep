@@ -1,0 +1,37 @@
+# Color Tree in the interactive viewer.
+# Needs: python scripts/download_scenes.py color_tree
+#   gsr.exe -c configs/color_tree/viewer.toml
+# Interactive viewer (experimental). Middle drag: orbit, Shift + middle drag: pan, wheel: zoom.
+# It keeps refining the image while the camera is still.
+
+[gaussian_scene]
+
+[[gaussian_scene.color_tree.models]]
+path = "scene/color_tree/color_tree_150k.ply"
+alpha_type = "scale"
+
+[[gaussian_scene.color_tree.models]]
+path = "scene/color_tree/ground.ply"
+alpha_type = "raw"
+
+[[task]]
+type = "render_gpu_interactive"
+scene = "gaussian_scene.color_tree"
+render_width = 1024
+render_height = 1024
+bounces = 4
+
+camera.type = "perspective"
+camera.to_world.translation = [8.87871, -8.62583, 5.08]
+camera.to_world.rotation.quat = [0.717837, 0.575363, 0.245167, 0.305877] # (w, x, y, z)
+camera.up = [0.0, 0.0, 1.0]
+camera.vfov = 27.3978
+camera.aspect = 1.0
+
+backdrop = [0.8, 0.8, 0.8]
+
+[[task.light]]
+type = "point"
+power = 1000
+color = [1.0, 1.0, 1.0]
+pos = [3.19947, 1.00545, 5.90386]

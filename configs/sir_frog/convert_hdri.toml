@@ -1,0 +1,8 @@
+# Convert an HDRI (equirectangular .hdr or .exr) to the equal-area layout that the GPU renderers need.
+# The result is <run folder>/task_0/<name>_equalarea.exr; move it next to the scene and point sky.map at it.
+#   gsr.exe -c configs/sir_frog/convert_hdri.toml
+
+[[task]]
+type = "convert_hdri_to_equal_area"
+path = "scene/sir_frog/hdri/test/city.hdr"
+res = 1024 # output is res x res; must be a power of two

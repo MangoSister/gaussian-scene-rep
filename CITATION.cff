@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Unified Gaussian Primitives for Scene Representation and Rendering"
+type: software
+authors:
+  - family-names: Zhou
+    given-names: Yang
+  - family-names: Wu
+    given-names: Songyin
+  - family-names: Yan
+    given-names: Lingqi
+license: Apache-2.0
+repository-code: "https://github.com/MangoSister/gaussian-scene-rep"
+url: "https://mangosister.github.io/gsr_site/"
+preferred-citation:
+  type: article
+  title: "Unified Gaussian Primitives for Scene Representation and Rendering"
+  authors:
+    - family-names: Zhou
+      given-names: Yang
+    - family-names: Wu
+      given-names: Songyin
+    - family-names: Yan
+      given-names: Lingqi
+  journal: "ACM Transactions on Graphics"
+  year: 2026
+  month: 9
+  volume: 46
+  issue: "1"
+  issue-date: "February 2027"
+  start: "9"
+  doi: "10.1145/3829352"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2406.09733"
+      description: "arXiv preprint"
+    - type: url
+      value: "https://arxiv.org/abs/2406.09733"

@@ -1,0 +1,16 @@
+# Compress a Gaussian scene into a .gsrc file: per-Gaussian quantization plus a shared codebook of materials.
+# This makes <run folder>/task_0/color_tree_150k.gsrc, identical to the one in the color_tree download.
+# Needs: python scripts/download_scenes.py color_tree
+#   gsr.exe -c configs/color_tree/compress.toml
+
+[gaussian_scene]
+
+[[gaussian_scene.tree.models]]
+path = "scene/color_tree/color_tree_150k.ply"
+alpha_type = "scale"
+
+[[task]]
+type = "compress_scene"
+scene = "gaussian_scene.tree"
+output_name = "color_tree_150k.gsrc"
+codebook_size = 256 # number of distinct materials kept (at most 256)

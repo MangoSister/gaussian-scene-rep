@@ -1,0 +1,38 @@
+# Checkerboards on the GPU.
+# Needs: python scripts/download_scenes.py checkerboards
+#   gsr.exe -c configs/checkerboards/render_gpu.toml
+# The GPU renderer supports fewer features than render_cpu; see README.md.
+
+[gaussian_scene]
+
+# Conversions of checkerboards.glb at 5k, 25k and 50k Gaussians: checkerboard_{5k,25k,50k}.ply.
+[[gaussian_scene.checkerboards.models]]
+path = "scene/checkerboards/checkerboard_25k.ply"
+alpha_type = "scale"
+
+[[gaussian_scene.checkerboards.models]]
+path = "scene/checkerboards/ground.ply"
+alpha_type = "raw"
+
+[[task]]
+type = "render_gpu"
+scene = "gaussian_scene.checkerboards"
+render_width = 1024
+render_height = 1024
+bounces = 4
+spp = 1024
+spp_prog_interval = 256
+
+camera.type = "perspective"
+camera.pos = [4.0, -4.0, 2.0]
+camera.target = [0.0, 0.0, 0.0]
+camera.up = [0.0, 0.0, 1.0]
+camera.vfov = 30
+camera.aspect = 1.0
+
+backdrop = [0.8, 0.8, 0.8]
+
+[[task.light]]
+type = "directional"
+L = [4.0, 4.0, 4.0]
+dir = [1.0, 1.0, 1.0] # toward the light

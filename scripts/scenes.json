@@ -1,0 +1,29 @@
+{
+  "base_url": "https://github.com/MangoSister/gaussian-scene-rep/releases/download/v1.0.0/",
+  "scenes": {
+    "sir_frog": {
+      "file": "sir_frog.zip",
+      "size": 304256674,
+      "sha256": "edb0e16487bebbb780e8d6610996f415eda40abe752eeed6c77e64cd45be1229",
+      "description": "Sir Frog: source glTF model, its AOV-guided Gaussian conversion, and the six HDRIs used for training and re-rendering"
+    },
+    "color_tree": {
+      "file": "color_tree.zip",
+      "size": 24184089,
+      "sha256": "f8ec65f1b430e6248e222751d44d3d59f13cca1839ea974ed92230594ed46955",
+      "description": "Color Tree: source mesh and its 150k-Gaussian conversion (also as .gsrc), with a ground disk"
+    },
+    "checkerboards": {
+      "file": "checkerboards.zip",
+      "size": 3920483,
+      "sha256": "d4b485e28b62dc7ec96319bdfd50482d8bd7ea952a326cb4c68dacf552449c3f",
+      "description": "Checkerboards: source mesh and Gaussian conversions at 5k, 25k and 50k Gaussians, with a ground disk"
+    },
+    "teaser": {
+      "file": "teaser.zip",
+      "size": 261263090,
+      "sha256": "e01344662219e22bae19c3bcb179578f6e07a0cad74f05a5bfc30fba69e5ff5e",
+      "description": "The paper's teaser scene: a room of converted assets, in a night version and a day version lit by a sky HDRI, with two camera animations"
+    }
+  }
+}

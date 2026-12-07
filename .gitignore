@@ -1,0 +1,16 @@
+# Build output
+/build/
+
+# gsr run output: a timestamped folder per run, and the viewer's ImGui layout
+[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+imgui.ini
+
+# Python
+__pycache__/
+*.pyc
+/runs/
+
+# Editors
+.vs/
+.vscode/
+.idea/

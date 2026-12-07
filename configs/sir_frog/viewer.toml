@@ -1,0 +1,37 @@
+# Sir Frog in the interactive viewer.
+# Needs: python scripts/download_scenes.py sir_frog
+#   gsr.exe -c configs/sir_frog/viewer.toml
+# Interactive viewer (experimental). Middle drag: orbit, Shift + middle drag: pan, wheel: zoom.
+# It keeps refining the image while the camera is still.
+
+[gaussian_scene]
+
+[[gaussian_scene.sir_frog.models]]
+path = "scene/sir_frog/sir_frog_gsr.ply"
+# "scale": opacities fitted 3DGS-style, remapped as in the paper's Appendix A. Use it for scenes converted with
+# python/guided_conversion. ("raw" means the stored value is used directly.)
+alpha_type = "scale"
+
+[[task]]
+type = "render_gpu_interactive"
+scene = "gaussian_scene.sir_frog"
+render_width = 1024
+render_height = 1024
+bounces = 8
+bounce_offset = 0.01
+
+camera.type = "perspective"
+camera.pos = [2.0, -3.4, 1.4]
+camera.target = [0.0, 0.0, -0.1]
+camera.up = [0.0, 0.0, 1.0]
+camera.vfov = 35.5
+camera.aspect = 1.0
+
+sky.map = "scene/sir_frog/hdri/sunset_equalarea.exr"
+sky.transform_y_up = false
+sky.to_world.matrix_rm = [
+    -1.0, 0.0, 0.0, 0.0,
+     0.0, 1.0, 0.0, 0.0,
+     0.0, 0.0, 1.0, 0.0,
+     0.0, 0.0, 0.0, 1.0,
+]

@@ -1,0 +1,153 @@
+# The teaser scene on the GPU.
+# Needs: python scripts/download_scenes.py teaser
+#   gsr.exe -c configs/teaser/render_gpu.toml
+# The GPU renderer supports fewer features than render_cpu; see README.md.
+
+[gaussian_scene]
+
+# Each entry places one model with a transform (translation, rotation as Euler angles in degrees or a (w, x, y, z)
+# quaternion, scale). The same file can be placed several times. `scalar` multiplies a model's emission.
+# This is the night version: the room is lit only by its emissive Gaussians, the candle flames, the light
+# sabers and the neon sign. render_gpu_day.toml is the day version.
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Floor_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, -1.1537, -0.092227]
+transform.rotation.euler = [90, 0, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.3451, -0.013986]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [0.00606, 1.3472, -0.02]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [2.49287, -1.13118, -0.013986]
+transform.rotation.euler = [0, 0, -90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [2.49505, -1.13146, -0.02]
+transform.rotation.euler = [0, 0, -90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Wall_converted_smooth_400k.ply"
+alpha_type = "raw"
+transform.translation = [-2.48834, -1.13757, -0.013986]
+transform.rotation.euler = [0, 0, 90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wall_trim_converted_newMethod.ply"
+alpha_type = "raw"
+transform.translation = [-2.49068, -1.13146, -0.02]
+transform.rotation.euler = [0, 0, 90]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/Desk_converted_smooth_noSGXXfit_400k.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.09982, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/xyzdragon_converted.ply"
+alpha_type = "raw"
+transform.translation = [0, 1.09905, 0.96042]
+transform.scale = [0.2, 0.2, 0.2]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/candle_set_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.517121, 1.23669, 0.883237]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/plant_c_iter50.ply"
+alpha_type = "scale"
+transform.translation = [-0.556154, 1.04844, 0.882051]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/bouquet_iter50.ply"
+alpha_type = "scale"
+transform.translation = [-0.384411, 1.04352, 0.276125]
+transform.scale = [0.7, 0.7, 0.7]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/wicker_pouf_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.22327, 0.530656, 0.0]
+transform.rotation.euler = [0, 0, -55.5]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/blanket_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.22327, 0.530656, 0.005]
+transform.rotation.euler = [0, 0, -55.5]
+transform.scale = [0.8, 0.8, 0.8]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/vase_d_iter50.ply"
+alpha_type = "scale"
+transform.translation = [1.04727, 0.920116, 0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/mirror_frame_iter0.ply"
+alpha_type = "scale"
+transform.translation = [0.014433, 1.33398, 1.27753]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/mirror.ply"
+alpha_type = "raw"
+transform.translation = [0.014433, 1.33398, 1.27753]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/light_saber_red.ply"
+alpha_type = "raw"
+transform.translation = [-0.839322, 1.05523, 0.388541]
+transform.rotation.quat = [0.892501, -0.122947, 0.206851, 0.381495]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/light_saber_blue.ply"
+alpha_type = "raw"
+transform.translation = [-0.910302, 1.05523, 0.410242]
+transform.rotation.quat = [0.972978, 0.0, 0.230899, 0.0]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/candle_light.ply"
+alpha_type = "raw"
+transform.translation = [0.410858, 1.23824, 1.15661]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/candle_light.ply"
+alpha_type = "raw"
+transform.translation = [0.466607, 1.23824, 1.12593]
+
+[[gaussian_scene.teaser.models]]
+path = "scene/teaser/neon_sign.ply"
+alpha_type = "raw"
+scalar = [2.0, 2.0, 2.0]
+transform.translation = [-1.05, 1.25, 1.0]
+transform.scale = [0.2, 0.2, 0.2]
+
+[[task]]
+type = "render_gpu"
+scene = "gaussian_scene.teaser"
+render_width = 1000 # the paper's image: 2000 x 1200
+render_height = 600
+bounces = 8
+spp = 64
+spp_prog_interval = 16
+bounce_offset = 0.01
+clamp_indirect = 5.0
+
+camera.type = "perspective"
+camera.to_world.translation = [-2.21595, -1.54489, 1.02757]
+camera.to_world.rotation.quat = [0.690223, 0.637663, -0.232091, -0.251221]
+camera.hfov = 50
+camera.aspect = 1.667

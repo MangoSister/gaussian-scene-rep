@@ -1,0 +1,13 @@
+# Python 3.10 packages for the AOV-guided conversion pipeline (tested versions).
+# gsplat is installed in a second step because it compiles CUDA code against this torch; see README.md.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+numpy==2.2.6
+OpenEXR==3.4.10
+plyfile==1.1.3
+scikit-learn==1.7.2
+Pillow==12.1.1
+imageio==2.37.3
+# Lets the gsplat build compile in parallel.
+ninja==1.13.0
